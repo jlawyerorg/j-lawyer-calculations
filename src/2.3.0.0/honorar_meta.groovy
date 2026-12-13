@@ -664,9 +664,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 name = "Rechner Honorarvereinbarung/Vorschuss"
 description = "j-lawyer.org Rechner Honorarvereinbarungen"
-version = "3.2.1";
+version = "3.2.2";
 author = "Anatol Anuschewski, Jens Kutschke, Maximilian Steinert"
-updated = "06.11.2025"
+updated = "13.12.2026"
 supportedPlaceHolders = "{{RVG_TABELLE}}, {{RVG}}"
 
 

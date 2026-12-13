@@ -3304,8 +3304,8 @@ if(chkVV4200.isSelected() && !chkowig.isSelected()) {
     lblsum1.text=df.format(gebuehr)
     
     if(chkquote.isSelected()){
-        gebuehr = spnCounter.value.toBigDecimal() / spnDivisor.value.toBigDecimal() * df.parse(lblsum1.text)
-        lblquote.text=df.format(gebuehr)
+        // Quote: erst den Nettobetrag teilen, dann die Umsatzsteuer darauf berechnen (#181)
+        lblquote.text=df.format(quoteAnteile().gesamt)
     } else {
         lblquote.text=lblsum1.text
     }
@@ -3529,7 +3529,7 @@ def StyledCalculationTable copyToDocument() {
     }
     
     if(chkquote.selected) {
-        ct.addRow("", "Quote " + spnCounter.value.toInteger().toString() + "/" + spnDivisor.value.toInteger().toString() + "", lblquote.text + " €");
+        ct.addRow("", quoteBelegText(), lblquote.text + " €");
     }
     if(chkZahlungenBrutto19.selected) {
         ct.addRow("", "bisherige Zahlungen (inkl. 19% Umsatzsteuer: " + lblmwstZahlung19.text + " €)", "-" + lblZahlungenBrutto19.text + " €");
@@ -3842,8 +3842,16 @@ def ArrayList copyToInvoice() {
     }
     
     if(chkquote.selected) {
-        float fGebuehr=((df.parse(lblsum1.text)-(spnCounter.value.toBigDecimal() / spnDivisor.value.toBigDecimal()*df.parse(lblsum1.text)))*-1f)
-        positions.add(InvoiceUtils.invoicePosition("Quote " + spnCounter.value.toInteger().toString() + "/" + spnDivisor.value.toInteger().toString(), 0f, fGebuehr));
+        // Quote als Kuerzung zum jeweiligen Steuersatz: die Rechnung weist so nur die tatsaechlich geschuldete USt aus (#181)
+        def qa = quoteAnteile()
+        BigDecimal kuerzungNetto = qa.netto - qa.nettoVoll
+        BigDecimal kuerzungAuslagen = qa.auslagen - qa.auslagenVoll
+        if (kuerzungNetto != 0) {
+            positions.add(InvoiceUtils.invoicePosition(quoteName(), "Kürzung der umsatzsteuerpflichtigen Beträge (netto)", effectiveTaxRate, kuerzungNetto));
+        }
+        if (kuerzungAuslagen != 0) {
+            positions.add(InvoiceUtils.invoicePosition(quoteName(), "Kürzung der Auslagen ohne Umsatzsteuer", 0g, kuerzungAuslagen));
+        }
     }
 
     
@@ -3875,4 +3883,32 @@ def void updateTax() {
     df.setMaximumFractionDigits(0);
            
     taxModel.ustPercentageString=df.format(taxModel.ustPercentage);
+}
+
+// Quote (#181): Die umsatzsteuerpflichtige Nettosumme und die Auslagen ohne USt werden jeweils
+// anteilig gekuerzt; die Umsatzsteuer wird erst auf den gekuerzten Nettobetrag berechnet.
+def Map quoteAnteile() {
+    BigDecimal q = spnCounter.value.toBigDecimal().divide(spnDivisor.value.toBigDecimal(), 10, java.math.RoundingMode.HALF_UP)
+    BigDecimal nettoVoll = df.parse(lblzwsum.text) as BigDecimal
+    BigDecimal auslagenVoll = df.parse(lblAuslagenoM.text) as BigDecimal
+    BigDecimal netto = (nettoVoll * q).setScale(2, java.math.RoundingMode.HALF_UP)
+    BigDecimal ust = chkmwst.isSelected() ? (netto * taxModel.ustFactor).setScale(2, java.math.RoundingMode.HALF_UP) : 0g
+    BigDecimal auslagen = (auslagenVoll * q).setScale(2, java.math.RoundingMode.HALF_UP)
+    return [nettoVoll: nettoVoll, auslagenVoll: auslagenVoll, netto: netto, ust: ust, auslagen: auslagen, gesamt: netto + ust + auslagen]
+}
+
+def String quoteName() {
+    return "Quote " + spnCounter.value.toInteger().toString() + "/" + spnDivisor.value.toInteger().toString()
+}
+
+def String quoteBelegText() {
+    def qa = quoteAnteile()
+    String t = quoteName() + " (netto " + df.format(qa.netto) + " €"
+    if (chkmwst.isSelected()) {
+        t = t + " zzgl. " + taxModel.ustPercentageString + " % USt " + df.format(qa.ust) + " €"
+    }
+    if (qa.auslagen != 0) {
+        t = t + ", Auslagen ohne USt " + df.format(qa.auslagen) + " €"
+    }
+    return t + ")"
 }
