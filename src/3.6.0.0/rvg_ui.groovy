@@ -1494,6 +1494,10 @@ tr {
                                             'Terminsgebühr Nr. 3310 VV RVG',
                                             'Verfahrensgebühr Nr. 3311 VV RVG',
                                             'Terminsgebühr Nr. 3312 VV RVG',
+                                            'Verfahrensgebühr Nr. 3400 VV RVG',
+                                            'Verfahrensgebühr Nr. 3401 VV RVG',
+                                            'Terminsgebühr Nr. 3402 VV RVG',
+                                            'Verfahrensgebühr Nr. 3403 VV RVG',
                                             'Gerichtskostenvorschuss'
                                             ], editable: true, itemStateChanged: {
                                                 setfaktor()
@@ -1902,6 +1906,63 @@ def void setfaktor( ) {
         chkUStCustomEntry2.setSelected(true)
         spnCustomEntry2.setValue(0.4)    
         break
+    // Teil 3 Abschnitt 4 VV RVG: Saetze werden aus der Gebuehr des Verfahrensbevollmaechtigten abgeleitet
+    case {cmbCustomEntryName2.getItemAt(cmbCustomEntryName2.getSelectedIndex()) == 'Verfahrensgebühr Nr. 3400 VV RVG'}: 
+        // Verkehrsanwalt: Satz des Verfahrensbevollmaechtigten, hoechstens 1,0; Erhoehung nach Nr. 1008 tritt hinzu
+        chkUStCustomEntry2.setSelected(true)
+        spnCustomEntry2.setValue(rundeFaktor(Math.min(basisVerfahrensgebuehr(), 1.0f) + erhoehung1008()))
+        vorbelegenGegenstandswert()
+        break
+    case {cmbCustomEntryName2.getItemAt(cmbCustomEntryName2.getSelectedIndex()) == 'Verfahrensgebühr Nr. 3401 VV RVG'}: 
+        // Terminsvertreter: Haelfte der Verfahrensgebuehr des Verfahrensbevollmaechtigten (inkl. Nr. 1008 vor der Halbierung)
+        chkUStCustomEntry2.setSelected(true)
+        spnCustomEntry2.setValue(rundeFaktor((basisVerfahrensgebuehr() + erhoehung1008()) / 2f))
+        vorbelegenGegenstandswert()
+        break
+    case {cmbCustomEntryName2.getItemAt(cmbCustomEntryName2.getSelectedIndex()) == 'Terminsgebühr Nr. 3402 VV RVG'}: 
+        // Terminsgebuehr des Terminsvertreters: in Hoehe der Terminsgebuehr des Verfahrensbevollmaechtigten
+        chkUStCustomEntry2.setSelected(true)
+        spnCustomEntry2.setValue(rundeFaktor(basisTerminsgebuehr()))
+        vorbelegenGegenstandswert()
+        break
+    case {cmbCustomEntryName2.getItemAt(cmbCustomEntryName2.getSelectedIndex()) == 'Verfahrensgebühr Nr. 3403 VV RVG'}: 
+        // sonstige Einzeltaetigkeit: fest 0,8 zzgl. Erhoehung nach Nr. 1008
+        chkUStCustomEntry2.setSelected(true)
+        spnCustomEntry2.setValue(rundeFaktor(0.8f + erhoehung1008()))
+        vorbelegenGegenstandswert()
+        break
+    }
+}
+
+// Erhoehung nach Nr. 1008 VV RVG: 0,3 je weiterem Auftraggeber, hoechstens 2,0
+float erhoehung1008() {
+    float n = spnMandanten.value.toFloat()
+    return Math.min((n - 1f) * 0.3f, 2.0f)
+}
+
+// Verfahrensgebuehr des Verfahrensbevollmaechtigten ohne Nr. 1008 - Berufung (3200) hat Vorrang
+float basisVerfahrensgebuehr() {
+    return chkVV3200.isSelected() ? spnVV3200.value.toFloat() : spnVV3100.value.toFloat()
+}
+
+// Terminsgebuehr des Verfahrensbevollmaechtigten - Berufung (3202) hat Vorrang
+float basisTerminsgebuehr() {
+    return chkVV3200.isSelected() ? spnVV3202.value.toFloat() : spnVV3104.value.toFloat()
+}
+
+// Groovy rechnet float + float als Double - daher Number annehmen und als Float zurueckgeben
+float rundeFaktor(Number f) {
+    return (float) (Math.round(f.doubleValue() * 100d) / 100d)
+}
+
+// uebernimmt den Gegenstandswert des Verfahrensbevollmaechtigten, sofern noch keiner eingetragen ist
+def void vorbelegenGegenstandswert() {
+    try {
+        if (betragFormat.parse(swCustomEntry2.text).floatValue() == 0f) {
+            swCustomEntry2.text = chkVV3200.isSelected() ? swVV3200.text : swVV3100.text
+        }
+    } catch (Exception e) {
+        // unlesbare Eingabe: Feld unveraendert lassen
     }
 }
 
