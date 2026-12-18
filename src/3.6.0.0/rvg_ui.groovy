@@ -695,6 +695,8 @@ class TaxModel {
 }
 
 count = 0
+// zuletzt automatisch gesetzter Faktor fuer 'abzueglich anrechenbarer Teil' (1. Instanz)
+lastAutoAnrechenbarerAnteil = 0.65f
 //df = new DecimalFormat("0.00")
 df = NumberFormat.getInstance(Locale.GERMANY).getNumberInstance();
 df.setMaximumFractionDigits(2);
@@ -2227,12 +2229,20 @@ def float calculate() {
                 lblAnrechenbarerAnteil.text = df.format(df.parse(lblAnrechenbarerAnteil.text) * -1f)
             }
         } else {
+            // Vorgabefaktor nur setzen, wenn sich die Vorgabe aendert und der Nutzer den Faktor
+            // nicht manuell abweichend eingestellt hat - sonst bleibt die Eingabe des Nutzers erhalten.
+            def autoFaktor = 0.65f
             if (chkVV3305.isSelected() && chkAnrechnungMahn.isSelected() && chkvdAG.isSelected()){ // OLG Köln Beschluss vom 27.04.2009 - 17 W 249/08
-                spnAnrechenbarerAnteil.setValue(1.15)
+                autoFaktor = 1.15f
             } else if (chkVV3305.isSelected()){
-                spnAnrechenbarerAnteil.setValue(1)
-            } else {
-                spnAnrechenbarerAnteil.setValue(0.65)
+                autoFaktor = 1.0f
+            }
+            if (Math.abs(autoFaktor - lastAutoAnrechenbarerAnteil) > 0.001f) {
+                boolean userUnveraendert = Math.abs(spnAnrechenbarerAnteil.value.toFloat() - lastAutoAnrechenbarerAnteil) < 0.001f
+                lastAutoAnrechenbarerAnteil = autoFaktor
+                if (userUnveraendert) {
+                    spnAnrechenbarerAnteil.setValue(autoFaktor)
+                }
             }
             if(chkPKH.isSelected()) {
                 gebuehr=berechnePkhWertGebuehr(betragFormat.parse(swAnrechenbarerAnteil.text).floatValue(), spnAnrechenbarerAnteil.value.toFloat(), rvgYear);
