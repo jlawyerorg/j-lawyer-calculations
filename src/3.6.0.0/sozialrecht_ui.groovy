@@ -2293,7 +2293,7 @@ def ArrayList copyToInvoice() {
         positions.add(InvoiceUtils.invoicePosition("Geschäftsgebühr Nr. 2302" + text1008 + " VV RVG", effectiveTaxRate, df.parse(txtVV2302.text).floatValue()));
     }
     if(chkVV1005.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Einigungsgebühr Nr.1005 VV RVG", effectiveTaxRate, df.parse(txtVV1005.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Einigungsgebühr Nr. 1005 VV RVG", effectiveTaxRate, df.parse(txtVV1005.text).floatValue()));
     }
     if(chkvorVV7002.selected) {
         positions.add(InvoiceUtils.invoicePosition("Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblvorVV7002.text).floatValue()));

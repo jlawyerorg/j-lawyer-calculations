@@ -916,7 +916,7 @@ new SwingBuilder().edt {
                                             chkVV4141 =  checkBox(text: '', selected: false,stateChanged: {
                                                         calculate()
                                             })
-                                            lblVV4141 = label(id:'nVV4141', text: 'Erledigungsgebühr Nr. 4141')
+                                            lblVV4141 = label(id:'nVV4141', text: 'Zusätzliche Gebühr Nr. 4141')
                                     }
                                 }
                                 td (align: 'right') {
@@ -2277,7 +2277,7 @@ def float calculate() {
     
     if (chkVV4141.isSelected()) {//Erledigungsgebühr = Verfahrensgebühr jeweils Festgebühr oder Mittelgebühr
         if (chkowig.isSelected()) {
-            lblVV4141.text = 'Erledigungsgebühr Nr. 5115'
+            lblVV4141.text = 'Zusätzliche Gebühr Nr. 5115'
             if (chkVV4124.isSelected()) {
                 if (chkPflichtV.isSelected()) {
                     txtVV4141.text  = txtVV4124.text
@@ -2312,7 +2312,7 @@ def float calculate() {
                 txtVV4141.text = df.format(0f)
             }
         } else {
-            lblVV4141.text = 'Erledigungsgebühr Nr. 4141'
+            lblVV4141.text = 'Zusätzliche Gebühr Nr. 4141'
             if (chkVV4130.isSelected()) {
                 if (chkPflichtV.isSelected()) {
                     txtVV4141.text = df.format(rvgGebuehr(4130, 2, rvgYear))
