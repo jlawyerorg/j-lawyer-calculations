@@ -664,9 +664,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 name = "Rechner RVG Wertgebühren"
 description = "j-lawyer.org Rechner RVG Wertgebühren"
-version = "3.6.2";
+version = "3.6.3";
 author = "Anatol Anuschewski, Jens Kutschke, Maximilian Steinert"
-updated = "18.12.2026"
+updated = "24.12.2026"
 supportedPlaceHolders = "{{RVG_TABELLE}}, {{RVG}}"
 
 

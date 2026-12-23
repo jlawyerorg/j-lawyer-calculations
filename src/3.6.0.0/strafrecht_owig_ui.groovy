@@ -3388,7 +3388,7 @@ def StyledCalculationTable copyToDocument() {
         rowcount=rowcount+1
     }
     if(chkvorVV7002.selected) {
-        ct.addRow("", "Auslagen im Vorverfahren Nr. 7002 VV RVG", lblvorVV7002.text + " €");
+        ct.addRow("", "Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", lblvorVV7002.text + " €");
         rowcount=rowcount+1
     }
     if(chkVV4106.selected) {
@@ -3411,7 +3411,7 @@ def StyledCalculationTable copyToDocument() {
         }
     }
     if(chkVV7002.selected) {
-        ct.addRow("", "Auslagen Nr. 7002 VV RVG", lblVV7002.text + " €");
+        ct.addRow("", "Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", lblVV7002.text + " €");
         rowcount=rowcount+1
     }
     if(chkVV4124.selected) {
@@ -3434,7 +3434,7 @@ def StyledCalculationTable copyToDocument() {
         }
     }
     if(chkVV7002Berufung.selected) {
-        ct.addRow("", "Auslagen Nr. 7002 VV RVG", lblVV7002Berufung.text + " €");
+        ct.addRow("", "Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", lblVV7002Berufung.text + " €");
         rowcount=rowcount+1
     }
     if(chkVV4130.selected) {
@@ -3457,7 +3457,7 @@ def StyledCalculationTable copyToDocument() {
         }
     }
     if(chkVV7002Rev.selected) {
-        ct.addRow("", "Auslagen Nr. 7002 VV RVG", lblVV7002Rev.text + " €");
+        ct.addRow("", "Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", lblVV7002Rev.text + " €");
         rowcount=rowcount+1
     }
     if(chkVV4200.selected) {
@@ -3465,7 +3465,7 @@ def StyledCalculationTable copyToDocument() {
         rowcount=rowcount+1
     }
     if(chkVV7002Vol.selected) {
-        ct.addRow("", "Auslagen Nr. 7002 VV RVG", lblVV7002Vol.text + " €");
+        ct.addRow("", "Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", lblVV7002Vol.text + " €");
         rowcount=rowcount+1
     }
         customRows=customTable.getRowCount()
@@ -3701,7 +3701,7 @@ def ArrayList copyToInvoice() {
         positions.add(InvoiceUtils.invoicePosition(lblVV4141.text + " VV RVG", effectiveTaxRate, df.parse(txtVV4141.text).floatValue()));
     }
     if(chkvorVV7002.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Auslagen im Vorverfahren Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblvorVV7002.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblvorVV7002.text).floatValue()));
     }
     if(chkVV4106.selected) {
         positions.add(InvoiceUtils.invoicePosition(lblVV4106.text + " VV RVG", effectiveTaxRate, df.parse(txtVV4106.text).floatValue()));
@@ -3722,7 +3722,7 @@ def ArrayList copyToInvoice() {
         }
     }
     if(chkVV7002.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Auslagen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002.text).floatValue()));
     }
     if(chkVV4124.selected) {
         positions.add(InvoiceUtils.invoicePosition(lblVV4124.text + " VV RVG", effectiveTaxRate, df.parse(txtVV4124.text).floatValue()));
@@ -3743,7 +3743,7 @@ def ArrayList copyToInvoice() {
         }
     }
     if(chkVV7002Berufung.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Auslagen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002Berufung.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002Berufung.text).floatValue()));
     }
     if(chkVV4130.selected) {
         positions.add(InvoiceUtils.invoicePosition(lblVV4130.text + " VV RVG", effectiveTaxRate, df.parse(txtVV4130.text).floatValue()));
@@ -3764,13 +3764,13 @@ def ArrayList copyToInvoice() {
         }
     }
     if(chkVV7002Rev.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Auslagen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002Rev.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002Rev.text).floatValue()));
     }
     if(chkVV4200.selected) {
         positions.add(InvoiceUtils.invoicePosition(lblVV4200.text + " VV RVG", effectiveTaxRate, df.parse(txtVV4200.text).floatValue()));
     }
     if(chkVV7002Vol.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Auslagen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002Vol.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Pauschale für Entgelte für Post- und Telekommunikationsdienstleistungen Nr. 7002 VV RVG", effectiveTaxRate, df.parse(lblVV7002Vol.text).floatValue()));
     }
         customRows=customTable.getRowCount()
     System.out.println(customRows + " custom entries")

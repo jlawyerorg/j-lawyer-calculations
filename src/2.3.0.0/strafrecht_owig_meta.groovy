@@ -664,9 +664,9 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 name = "Rechner Strafrecht/OWiG"
 description = "j-lawyer.org Rechner Strafrecht/OWiG"
-version = "2.2.3";
+version = "2.2.4";
 author = "Anatol Anuschewski, Jens Kutschke, Maximilian Steinert"
-updated = "13.12.2026"
+updated = "24.12.2026"
 supportedPlaceHolders = "{{RVG_TABELLE}}, {{RVG}}"
 
  
