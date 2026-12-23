@@ -2145,6 +2145,9 @@ def float calculate() {
 
     if(chkVV3308.isSelected()) {
         switch (spnMandanten){
+        // keine doppelte Erhoehung: Nr. 1008 gilt nicht, wenn sich bereits Nr. 3305 erhoeht (Anm. zu Nr. 3308 VV RVG)
+        case {chkVV3305.isSelected()}: faktor = spnVV3308.value.toFloat()
+            break
         case {spnMandanten.value.toFloat()==1}: faktor = spnVV3308.value.toFloat()
             break
         case {spnMandanten.value.toFloat()==8}: faktor = 2 + spnVV3308.value.toFloat()
@@ -2757,7 +2760,7 @@ def StyledCalculationTable copyToDocument() {
         rowcount=rowcount+1
     }
     if(chkVV3308.selected) {
-        ct.addRow(faktorVV3308.text, "Verfahrensgebühr Nr. 3308" + text1008 + " VV RVG - " + swVV3308.text + " €", lblVV3308.text + " €");
+        ct.addRow(faktorVV3308.text, "Verfahrensgebühr Nr. 3308" + (chkVV3305.selected ? '' : text1008) + " VV RVG - " + swVV3308.text + " €", lblVV3308.text + " €");
         rowcount=rowcount+1
     }
     if(chkAnrechnungMahn.selected) {
@@ -3056,7 +3059,7 @@ def ArrayList copyToInvoice() {
         }
     }
     if(chkVV3308.selected) {
-        positions.add(InvoiceUtils.invoicePosition("Verfahrensgebühr Nr. 3308" + text1008 + " VV RVG", "Gegenstandswert " + swVV3308.text + " €, " + "Faktor " + faktorVV3308.text, effectiveTaxRate, df.parse(lblVV3308.text).floatValue()));
+        positions.add(InvoiceUtils.invoicePosition("Verfahrensgebühr Nr. 3308" + (chkVV3305.selected ? '' : text1008) + " VV RVG", "Gegenstandswert " + swVV3308.text + " €, " + "Faktor " + faktorVV3308.text, effectiveTaxRate, df.parse(lblVV3308.text).floatValue()));
     }
     if(chkAnrechnungMahn.selected) {
         positions.add(InvoiceUtils.invoicePosition("abzüglich anrechenbarer Teil", effectiveTaxRate, df.parse(lblAnrechnungMahn.text).floatValue()));
